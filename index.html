@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Music Mood Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Orbitron:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div id="loadingOverlay" class="overlay visible">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <h2>Loading Face AI Models…</h2>
+      </div>
+    </div>
+
+    <main class="app">
+      <nav class="topbar panel">
+        <div class="brand">AI <span>MUSIC</span></div>
+        <ul>
+          <li class="active">HOME</li>
+          <li>EXPLORE</li>
+          <li>AI DETECT</li>
+          <li>PLAYLISTS</li>
+        </ul>
+      </nav>
+
+      <section class="hero panel">
+        <div class="left">
+          <h1>LET THE<br /><span>MUSIC FEEL YOU</span></h1>
+          <p>AI scans your mood for 5 seconds, then auto-stops camera and plays a matching Hindi + English playlist.</p>
+
+          <div class="action-row">
+            <button id="startButton" class="btn-primary pulse">START AI FACE DETECT</button>
+            <button id="stopButton" class="btn-ghost" disabled>STOP CAMERA</button>
+          </div>
+
+          <p id="cameraStatus" class="status">Camera idle. Click Start to scan your mood for 5 seconds.</p>
+          <p id="scanTimer" class="timer">Scan Time: --</p>
+        </div>
+
+        <div class="detector panel-inner glow-frame">
+          <div class="detector-head">● DETECTING FACE...</div>
+          <div class="video-wrap">
+            <video id="webcam" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+          </div>
+          <p class="mood">MOOD DETECTED: <strong id="emotionDisplay">--</strong></p>
+          <p id="confidenceDisplay">Confidence: --</p>
+        </div>
+      </section>
+
+      <section class="playlist panel">
+        <div class="playlist-top">
+          <h2>⚡ AI GENERATED PLAYLIST</h2>
+          <button id="openSpotify" class="btn-primary small">OPEN IN SPOTIFY</button>
+        </div>
+        <iframe
+          id="spotifyEmbed"
+          title="Spotify Player"
+          src="https://open.spotify.com/embed/playlist/37i9dQZF1DX3rxVfibe1L0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        ></iframe>
+      </section>
+
+      <section class="panel songs">
+        <h2>Recommended Songs (Hindi + English)</h2>
+        <div id="songCards" class="song-cards"></div>
+      </section>
+
+      <section class="panel history">
+        <h2>Recent Mood Scans</h2>
+        <ul id="historyList"></ul>
+      </section>
+
+      <section id="errorBox" class="error-box hidden"></section>
+    </main>
+  </body>
+</html>
